@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Propagación del Error - Métodos Numéricos</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Propagación del Error</h1>
+            <p>Métodos Numéricos - Esther Sara Copa Quispe </p>
+        </div>
+
+        <div id="menu" class="menu-container">
+            <div class="menu-card" onclick="showProblem('carbon')">
+                <h3>Problema 32: Datación por Carbono-14</h3>
+                <p>Análisis de propagación del error en la estimación de la edad de material orgánico usando decaimiento radiactivo exponencial. Determinaremos la edad de una huella encontrada en Acahualtinca, Nicaragua.</p>
+            </div>
+            <div class="menu-card" onclick="showProblem('newton')">
+                <h3>Problema 36: Ley de Enfriamiento de Newton</h3>
+                <p>Aplicación de propagación del error en la determinación del tiempo de muerte usando la ley de enfriamiento. Resolveremos un caso forense con mediciones de temperatura corporal.</p>
+            </div>
+        </div>
+
+        <!-- Problema del Carbono-14 -->
+        <div id="carbon-problem" class="problem-container">
+            <button class="btn back-btn" onclick="showMenu()">Volver atras</button>
+            <h2>Problema 32: Datación por Carbono-14</h2>
+            
+            <div class="problem-description">
+                <h3>Enunciado del Problema:</h3>
+                <p><strong>Radioactive decay of carbon-14 is used for estimating the age of organic material.</strong></p>
+                <p>El decaimiento radiactivo del carbono-14 se usa para estimar la edad del material orgánico. El decaimiento se modela mediante la función exponencial:</p>
+                <div class="formula">
+                    <strong>f(t) = f(0)e^(kt)</strong>
+                </div>
+                <p>Donde:</p>
+                <ul>
+                    <li><strong>t:</strong> tiempo</li>
+                    <li><strong>f(0):</strong> cantidad de material en t=0</li>
+                    <li><strong>f(t):</strong> cantidad de material en el tiempo t</li>
+                    <li><strong>k:</strong> constante</li>
+                </ul>
+                <p><strong>Datos del problema:</strong></p>
+                <ul>
+                    <li>La vida media del carbono-14 es aproximadamente 5,730 años</li>
+                    <li>Una muestra de las huellas antiguas de Acahualinca en Nicaragua muestra que el 77.45% del carbono-14 inicial (t=0) aún está presente</li>
+                    <li>Esto significa que f(t) = 0.7745 × f(0)</li>
+                </ul>
+                <p><strong>Tarea:</strong> Determinar la edad estimada de la huella. Resuelva escribiendo un programa que primero determine la constante k, luego calcule t para f(t) = 0.7745 × f(0), y finalmente redondee la respuesta al año más cercano.</p>
+            </div>
+            
+            <div class="formula">
+                <strong>Modelo Exponencial:</strong> f(t) = f(0)e^(-kt)<br>
+                <strong>Datos:</strong> Vida media ≈ 5,730 años, f(t)/f(0) = 0.7745
+            </div>
+
+            <div class="grid">
+                <div class="input-group">
+                    <label>Proporción actual f(t)/f(0):</label>
+                    <input type="number" id="carbon-ratio" value="0.7745" step="0.0001">
+                </div>
+                <div class="input-group">
+                    <label>Error en la proporción (±):</label>
+                    <input type="number" id="carbon-ratio-error" value="0.0010" step="0.0001">
+                </div>
+                <div class="input-group">
+                    <label>Vida media (años):</label>
+                    <input type="number" id="carbon-halflife" value="5730" step="1">
+                </div>
+                <div class="input-group">
+                    <label>Error en vida media (años):</label>
+                    <input type="number" id="carbon-halflife-error" value="10" step="1">
+                </div>
+            </div>
+
+            <button class="btn" onclick="solveCarbonProblem()">Calcular Edad y Propagación del Error</button>
+
+            <div id="carbon-results"></div>
+        </div>
+
+        <!-- Problema de Newton -->
+        <div id="newton-problem" class="problem-container">
+            <button class="btn back-btn" onclick="showMenu()">Volver al Menú</button>
+            <h2>Problema 36: Ley de Enfriamiento de Newton</h2>
+            
+            <div class="problem-description">
+                <h3>Enunciado del Problema:</h3>
+                <p><strong>Newton's law of cooling gives the temperature T(t) of an object at time t in terms of T0, its temperature at t=0, and Ts, the temperature of the surroundings.</strong></p>
+                <p>La ley de enfriamiento de Newton da la temperatura T(t) de un objeto en el tiempo t en términos de T0, su temperatura en t=0, y Ts, la temperatura del entorno.</p>
+                <div class="formula">
+                    <strong>T(t) = Ts + (T0 - Ts)e^(-kt)</strong>
+                </div>
+                <p><strong>Caso Forense:</strong></p>
+                <p>Un oficial de policía llega a la escena del crimen en una habitación de hotel a las 9:18 PM y encuentra un cadáver.</p>
+                <p><strong>Mediciones realizadas:</strong></p>
+                <ul>
+                    <li><strong>Inmediatamente (a las 9:18 PM):</strong> La temperatura corporal es de 79.5°F</li>
+                    <li><strong>Exactamente una hora después (a las 10:18 PM):</strong> La temperatura corporal es de 78.0°F</li>
+                </ul>
+                <p><strong>Suposiciones:</strong></p>
+                <ul>
+                    <li>Temperatura normal del cuerpo de la víctima antes de la muerte: 98.6°F</li>
+                    <li>Temperatura de la habitación (Ts): constante a 69°F</li>
+                </ul>
+                <p><strong>Tarea:</strong> Determinar el tiempo de muerte aplicando la ley de enfriamiento de Newton y analizar la propagación del error en los cálculos.</p>
+            </div>
+            
+            <div class="formula">
+                <strong>Ley de Newton:</strong> T(t) = Ts + (T0 - Ts)e^(-kt)<br>
+                <strong>Caso:</strong> T_normal = 98.6°F, T(0) = 79.5°F (9:18 PM), T(1) = 78.0°F (10:18 PM), Ts = 69°F
+            </div>
+
+            <div class="grid">
+                <div class="input-group">
+                    <label>Temperatura normal del cuerpo T_normal (°F):</label>
+                    <input type="number" id="newton-t0" value="98.6" step="0.1">
+                </div>
+                <div class="input-group">
+                    <label>Error en T_normal (±°F):</label>
+                    <input type="number" id="newton-t0-error" value="0.2" step="0.01">
+                </div>
+                <div class="input-group">
+                    <label>Temperatura a las 9:18 PM T(0) (°F):</label>
+                    <input type="number" id="newton-t1" value="79.5" step="0.1">
+                </div>
+                <div class="input-group">
+                    <label>Error en T(0) (±°F):</label>
+                    <input type="number" id="newton-t1-error" value="0.1" step="0.01">
+                </div>
+                <div class="input-group">
+                    <label>Temperatura a las 10:18 PM T(1) (°F):</label>
+                    <input type="number" id="newton-t2" value="78.0" step="0.1">
+                </div>
+                <div class="input-group">
+                    <label>Error en T(1) (±°F):</label>
+                    <input type="number" id="newton-t2-error" value="0.1" step="0.01">
+                </div>
+                <div class="input-group">
+                    <label>Temperatura ambiente Ts (°F):</label>
+                    <input type="number" id="newton-ts" value="69" step="0.1">
+                </div>
+                <div class="input-group">
+                    <label>Error en Ts (±°F):</label>
+                    <input type="number" id="newton-ts-error" value="0.5" step="0.01">
+                </div>
+            </div>
+
+            <button class="btn" onclick="solveNewtonProblem()">Determinar Tiempo de Muerte y Propagación del Error</button>
+
+            <div id="newton-results"></div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+    
+</body>
+</html>
